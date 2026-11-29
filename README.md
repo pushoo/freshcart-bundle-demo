@@ -23,6 +23,6 @@ databricks bundle deploy --target prod
 
 ## Secrets stay out of the repo
 
-The workflows in `ci/` stay switched off until Ep 28, when they move into `.github/workflows/` and the Databricks sign-in is set up. They sign in with workload identity federation: GitHub gives the runner a short-lived token for a Databricks service principal, so no password or access token is stored anywhere in this repository. The workspace address is read from the `DATABRICKS_HOST` repository secret.
+The workflows in `ci/` stay switched off until Ep 28, when they move into `.github/workflows/`. They sign in as a Databricks service principal with an OAuth secret. The workspace address and the secret are GitHub repository secrets (`DATABRICKS_HOST`, `DATABRICKS_CLIENT_SECRET`) and the service principal application ID is the `DATABRICKS_CLIENT_ID` variable, so nothing secret is committed. Where you have account admin access, workload identity federation is better still, because there is no long-lived secret at all. Free Edition has no account console, so this demo uses the OAuth secret.
 
 Independent study project. Not affiliated with or endorsed by Databricks.
