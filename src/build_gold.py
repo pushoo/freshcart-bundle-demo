@@ -20,3 +20,10 @@ spark.sql(f"""
     GROUP BY ALL
 """)
 display(spark.table(f"{catalog}.{schema}.daily_orders").orderBy("order_date", "status"))
+
+# COMMAND ----------
+
+# Batch check: fail the run if the gold table came out empty
+rows = spark.table(f"{catalog}.{schema}.daily_orders").count()
+assert rows > 0, "daily_orders is empty"
+print(f"Batch check passed: {rows} rows")
