@@ -4,6 +4,8 @@ bundle:
 
 include:
   - resources/*.yml
+  # Optional local settings kept out of Git, such as the workspace host.
+  - local/*.yml
 
 variables:
   catalog:
