@@ -1,0 +1,30 @@
+# FreshCart bundle: one codebase, deployed to dev and prod (Ep 26 to 28).
+bundle:
+  name: freshcart_bundle
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Catalog that holds the FreshCart data
+    default: freshcart
+  schema:
+    description: Schema the job writes its gold table into
+    default: dev
+  batch_id:
+    description: Default batch the job lands
+    default: "4"
+
+targets:
+  dev:
+    # Development mode prefixes resource names with [dev <user>] and pauses schedules.
+    mode: development
+    default: true
+
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      schema: prod

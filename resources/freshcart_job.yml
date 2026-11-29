@@ -1,0 +1,27 @@
+resources:
+  jobs:
+    freshcart_daily:
+      name: freshcart_daily_${bundle.target}
+      parameters:
+        - name: batch_id
+          default: ${var.batch_id}
+        - name: catalog
+          default: ${var.catalog}
+        - name: schema
+          default: ${var.schema}
+      tasks:
+        - task_key: land_batch
+          notebook_task:
+            notebook_path: ../src/land_batch.py
+          max_retries: 1
+          min_retry_interval_millis: 10000
+
+        - task_key: build_gold
+          depends_on:
+            - task_key: land_batch
+          notebook_task:
+            notebook_path: ../src/build_gold.py
+
+      schedule:
+        quartz_cron_expression: "0 0 6 * * ?"
+        timezone_id: America/Toronto

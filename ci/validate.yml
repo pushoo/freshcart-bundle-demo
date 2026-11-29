@@ -1,0 +1,22 @@
+# Ep 28: check the bundle on every pull request. Nothing is deployed.
+name: Validate bundle
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write   # lets the runner ask GitHub for a short-lived OIDC token
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_AUTH_TYPE: github-oidc
+      DATABRICKS_CLIENT_ID: ${{ vars.DATABRICKS_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: databricks/setup-cli@main
+      - run: databricks bundle validate --target dev
