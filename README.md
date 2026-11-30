@@ -2,6 +2,8 @@
 
 Demo project for Episodes 25 to 28 of the Databricks Data Engineer Associate playlist: Git folders, Declarative Automation Bundles (formerly Databricks Asset Bundles), and CI/CD with GitHub Actions.
 
+▶ **Watch the playlist:** [Databricks Certified Data Engineer Associate 2027 (Free Full Course)](https://www.youtube.com/playlist?list=PLNtcTC1lznQA) · Companion repo with every notebook: [databricks-data-engineer-associate-prep](https://github.com/pushoo/databricks-data-engineer-associate-prep)
+
 | File | What it is |
 |---|---|
 | `databricks.yml` | The bundle: name, variables, and the `dev` and `prod` targets |
